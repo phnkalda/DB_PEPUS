@@ -1,0 +1,19 @@
+<?php
+session_start();
+$id = $_GET['id'];
+
+// Pastikan koneksi ke database sudah dibuat sebelumnya
+$query = mysqli_query($koneksi, "DELETE FROM peminjaman WHERE peminjamanid = $id");
+
+if ($query) {
+    // Menghapus data peminjaman berhasil
+    $_SESSION['status'] = "success";
+    $_SESSION['message'] = "Hapus Data Buku Berhasil.";
+} else {
+    // Menghapus data peminjaman gagal
+    $_SESSION['status'] = "error";
+    $_SESSION['message'] = "Hapus Data Buku Gagal.";
+}
+
+header("Location: ?page=peminjaman");
+exit;

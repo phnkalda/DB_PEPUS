@@ -1,0 +1,17 @@
+<?php
+session_start();
+include 'koneksi.php'; // Ensure the database connection file is included
+
+$id = $_GET['id'];
+$query = mysqli_query($koneksi, "DELETE FROM ulasanbuku WHERE ulasanid = $id");
+
+if ($query) {
+    $_SESSION['status'] = "success";
+    $_SESSION['message'] = "Ulasan Berhasil Dihapus.";
+} else {
+    $_SESSION['status'] = "error";
+    $_SESSION['message'] = "Ulasan Gagal Dihapus.";
+}
+
+header("Location: ?page=ulasan");
+exit;

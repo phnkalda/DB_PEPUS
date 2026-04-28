@@ -1,0 +1,16 @@
+<?php
+session_start(); // Start the session
+
+$id = $_GET['id'];
+$query = mysqli_query($koneksi, "DELETE FROM kategoribuku WHERE kategoriid = $id");
+
+if ($query) {
+    $_SESSION['status'] = "success";
+    $_SESSION['message'] = "Kategori Buku Berhasil Dihapus.";
+} else {
+    $_SESSION['status'] = "error";
+    $_SESSION['message'] = "Hapus Kategori Buku Gagal.";
+}
+
+header("Location: ?page=kategori");
+exit;

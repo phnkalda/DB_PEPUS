@@ -1,0 +1,74 @@
+:root {
+  --light: #f9f9f9;
+  --dark: #333333;
+  --grey: #cccccc;
+  --blue: #3c91e6;
+  --poppins: "Poppins", sans-serif;
+}
+
+/* Form Tambah Buku Styles */
+
+.form-tambah-buku {
+  margin: 30px auto;
+  background: var(--light);
+  padding: 24px 32px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  font-family: var(--poppins);
+  color: var(--dark);
+}
+
+.form-tambah-buku .form-group {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.form-tambah-buku .form-group label {
+  flex: 0 0 150px;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.form-tambah-buku .form-group input,
+.form-tambah-buku .form-group select {
+  flex: 1;
+  padding: 10px 14px;
+  font-size: 16px;
+  border: 1px solid var(--grey);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.3s ease;
+  box-sizing: border-box;
+  background-color: var(--light);
+  color: var(--dark);
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.form-tambah-buku .form-group input:focus,
+.form-tambah-buku .form-group select:focus {
+  border-color: var(--blue);
+}
+
+.form-tambah-buku .form-submit {
+  text-align: right;
+}
+
+.form-tambah-buku .btn-submit {
+  background-color: var(--blue);
+  color: var(--light);
+  padding: 12px 28px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.form-tambah-buku .btn-submit:hover {
+  background-color: #2a6ac0;
+}

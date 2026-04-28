@@ -1,0 +1,70 @@
+        <div class="head-title">
+          <div class="left">
+            <h1>Data Buku</h1>
+            <ul class="breadcrumb">
+              <li>
+                <a href="#">Buku</a>
+              </li>
+              <li><i class="bx bx-chevron-right"></i></li>
+              <li>
+                <a class="active" href="?page=home">Home</a>
+              </li>
+              <a href="?page=tambah_buku" class="btn-download">
+                <i class="bx bx-plus"></i>
+                <span class="text">Tambah Buku</span>
+              </a>
+            </ul>
+          </div>
+        </div>
+        </div>
+
+        <div class="table-data">
+          <div class="order">
+            <div class="head">
+              <h3>Daftar Buku</h3>
+
+            </div>
+
+            <table>
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Foto</th>
+                  <th>Judul Buku</th>
+                  <th>Nama Penulis</th>
+                  <th>Penerbit</th>
+                  <th>Thun Terbit</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <?php
+              $i = 1;
+              $querry = mysqli_query($koneksi, " SELECT * FROM buku");
+              while ($data = mysqli_fetch_array($querry)) {
+
+              ?>
+
+                <tbody>
+                  <tr>
+                    <td><?php echo $i++; ?></td>
+                    <td>
+                      <img src="<?= !empty($data['foto']) ? 'img/uploads/' . $data['foto'] : 'img/placeholder.webp' ?>"
+                        alt="<?php echo $data['judul']; ?>">
+                    </td>
+                    <td><?php echo $data['judul']; ?></td>
+                    <td><?php echo $data['penulis']; ?></td>
+                    <td><?php echo $data['penerbit']; ?></td>
+                    <td><?php echo $data['tahunterbit']; ?></td>
+                    <td>
+                      <a href="?page=ubah_buku&&id=<?php echo $data['bukuid']; ?>" class="status process">Ubah</a>
+                      <a href="?page=hapus_buku&&id=<?php echo $data['bukuid']; ?>" class="status pending">hapus</a>
+                    </td>
+                  </tr>
+                </tbody>
+              <?php
+              }
+              ?>
+
+            </table>
+          </div>
+        </div>

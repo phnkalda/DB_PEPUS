@@ -1,0 +1,22 @@
+<?php
+// Ensure session is started (it should already be started in index.php, but good practice)
+if (session_status() == PHP_SESSION_NONE) {
+    session_start();
+}
+
+// Check if the user is logged in
+if (!isset($_SESSION['users'])) {
+    // If not logged in, redirect to the initial role selection page or login page
+    header('location: t_awal.php');
+    exit();
+}
+
+// Redirect based on user level
+if ($_SESSION['users']['level'] == 'admin') {
+    // If admin, include the admin dashboard content
+    include 'db_admin.php';
+} else {
+    // If not admin (assuming 'peminjam' or other user level), include the user dashboard content
+    include 'db_user.php';
+}
+?>

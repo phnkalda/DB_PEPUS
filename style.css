@@ -1,0 +1,90 @@
+/* --- CSS UTAMA --- */
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  margin: 40px;
+  background-color: #f9f9f9;
+  color: #333;
+}
+
+h1 {
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 30px;
+  color: #222;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 20px;
+  background-color: #fff;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+th,
+td {
+  border: 1px solid #e0e0e0;
+  padding: 12px 15px;
+  text-align: left;
+  font-size: 14px;
+}
+
+th {
+  background-color: #007bff;
+  color: white;
+  font-weight: 600;
+}
+
+tr:nth-child(even) {
+  background-color: #f2f6fc;
+}
+
+tr:hover {
+  background-color: #e8f0fe;
+  transition: background-color 0.3s ease;
+}
+
+.btn-print {
+  margin-bottom: 20px;
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+}
+
+.btn-print:hover {
+  background-color: #0056b3;
+}
+
+/* --- CSS KHUSUS UNTUK PRINT --- */
+@media print {
+  .btn-print {
+    display: none;
+  }
+
+  body {
+    margin: 0;
+    background-color: white;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 1.5cm;
+  }
+
+  table {
+    box-shadow: none;
+    border-radius: 0;
+  }
+
+  th {
+    background-color: #ccc !important;
+    color: black !important;
+  }
+}
